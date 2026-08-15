@@ -1,0 +1,16 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+Home
+{% endblock title %}
+
+{% block content %}
+    <h1 class="text-center mt-5 text-white">hello world</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        Are you sure you want to delete "{{ post.text|truncatewords:15 }}" ?
+        <button type="submit" class="btn btn-danger">Delete</button>
+    </form>
+    <a href="{% url 'post_list' %}" class="btn btn-secondary">Back to List</a>
+{% endblock content %}
