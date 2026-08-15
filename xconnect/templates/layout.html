@@ -39,7 +39,7 @@
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#">
+                            <a class="nav-link" href="{% url 'post_create' %}">
                                 <i class="bi bi-plus-square-fill me-1"></i> Create
                             </a>
                         </li>
@@ -52,9 +52,19 @@
                             <input class="form-control bg-dark text-white border-secondary" type="search" placeholder="Search Xconnect" aria-label="Search">
                         </div>
                     </form>
-                    <div class="d-flex gap-2">
-                        <a href="#" class="btn btn-outline-light btn-sm px-3">Log In</a>
-                        <a href="#" class="btn btn-primary btn-sm px-3">Sign Up</a>
+                    <div class="d-flex gap-2 align-items-center">
+                        {% if user.is_authenticated %}
+                            <span class="text-light me-2 fw-semibold">
+                                <i class="bi bi-person-circle me-1"></i>{{ user.username }}
+                            </span>
+                            <form action="{% url 'logout' %}" method="post" class="d-inline">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-outline-danger btn-sm px-3">Log Out</button>
+                            </form>
+                        {% else %}
+                            <a href="{% url 'login' %}" class="btn btn-outline-light btn-sm px-3">Log In</a>
+                            <a href="{% url 'register' %}" class="btn btn-primary btn-sm px-3">Sign Up</a>
+                        {% endif %}
                     </div>
                 </div>
             </div>

@@ -1,0 +1,21 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+Logged Out - Xconnect
+{% endblock title %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6 text-center">
+        <div class="card bg-dark text-white border-secondary p-5 shadow">
+            <i class="bi bi-check-circle-fill text-success display-1 mb-3"></i>
+            <h2 class="fw-bold mb-3">You have been logged out</h2>
+            <p class="text-secondary mb-4">Thank you for using Xconnect. We hope to see you again soon!</p>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="{% url 'login' %}" class="btn btn-primary px-4">Log In Again</a>
+                <a href="{% url 'post_list' %}" class="btn btn-outline-secondary px-4">Home</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

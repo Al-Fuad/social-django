@@ -1,7 +1,10 @@
+from django.contrib.auth import login
+from .forms import UserRegistrationForm
 from django.shortcuts import render
 from .models import Post
 from .forms import PostForm
 from django.shortcuts import get_object_or_404, redirect
+from django.contrib.auth.decorators import login_required
 
 # Create your views here.
 
@@ -12,6 +15,7 @@ def post_list(request):
    posts = Post.objects.all().order_by('-created_at')
    return render(request, 'post_list.html', {'posts': posts})
 
+@login_required
 def post_create(request):
     if request.method == "POST":
         form = PostForm(request.POST, request.FILES)
@@ -24,6 +28,7 @@ def post_create(request):
         form = PostForm()
     return render(request, 'post_form.html', {'form': form})
 
+@login_required
 def post_edit(request, post_id):
     post = get_object_or_404(Post, pk=post_id, user = request.user)
     if request.method == 'POST':
@@ -38,9 +43,21 @@ def post_edit(request, post_id):
 
     return render(request, 'post_form.html', {'form': form})
 
+@login_required
 def post_delete(request, post_id):
     post = get_object_or_404(Post, pk=post_id, user = request.user)
     if request.method == 'POST':
         post.delete()
         return redirect('post_list')
     return render(request, 'post_confirm_delete.html', {'post': post})
+
+def register(request):
+    if request.method == 'POST':
+        form = UserRegistrationForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            login(request, user)
+            return redirect('post_list')
+    else:
+        form = UserRegistrationForm()
+    return render(request, 'registration/register.html', {'form': form})
